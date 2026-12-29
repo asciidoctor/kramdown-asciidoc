@@ -1,0 +1,1 @@
+See the image:menu.png[Café menu,link=https://example.org/menu] for details.

@@ -43,6 +43,7 @@ module AsciiDoc
 
     CommentPrefixRx = /^ *! ?/m
     CssPropDelimRx = /\s*;\s*/
+    FoldedLineRx = /[ \t]*\n[ \t]*/
     InadvertentReplacementsRx = /[-=]>|<[-=]|\.\.\.|\{\p{Word}[\p{Word}-]*\}/
     InvalidIdCharsRx = /&(?:[a-z][a-z]+\d{0,2}|#\d\d\d{0,4}|#x[\da-f][\da-f][\da-f]{0,3});|[^ \p{Word}\-.]+?/
     ListMarkerRx = /^[ \t]*(?:(?:-|\*\*{0,4}|\.\.{0,4}|\d+\.|[a-zA-Z]\.|[IVXivx]+\))[ \t]|.*?(?::::{0,2}|;;)(?:$|[ \t]))/
@@ -285,7 +286,7 @@ module AsciiDoc
       end
       macro_attrs = [nil]
       if (alt_text = el.attr['alt']) && !alt_text.empty?
-        macro_attrs[0] = alt_text
+        macro_attrs[0] = (alt_text.include? LF) ? (alt_text.gsub FoldedLineRx, ' ') : alt_text
       end
       if (width = el.attr['width'])
         macro_attrs << width
